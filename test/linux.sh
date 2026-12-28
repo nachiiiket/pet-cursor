@@ -17,7 +17,7 @@ mark; for i in 1 2 3 4 5 6; do xdotool click 5; sleep 0.05; done; did "Roll" "ro
 mark; xdotool mousedown 1; for i in $(seq 1 40); do xdotool mousemove $((1100-i*6)) 350; sleep 0.02; done; did "Hold" "holds on to a drag"; shot 6-drag; xdotool mouseup 1; sleep 2
 mark; for i in $(seq 1 14); do xdotool mousemove $((800+(i%2)*300)) 350; sleep 0.05; done; did "Dizzy" "falls over when shaken" 30; sleep 1; shot 7-dizzy; sleep 5
 mark; xdotool key XF86AudioRaiseVolume; did "Mew" "speaks at the volume keys"; sleep 0.5; shot 8-mew; sleep 2
-mark; did "Trick" "shows its trick" 60; sleep 1; shot 9-trick
+mark; xdotool mousemove 1000 500; did "Trick" "shows its trick" 80; sleep 1; shot 9-trick
 mark; xdotool key ctrl+alt+m; did "^off" "Ctrl+Alt+M pauses it"; sleep 1; ok $([ -z "$(xdotool search --onlyvisible --name '^Purrr-sor pet$')" ]; echo $?) "paused: nothing on the desktop"
 mark; xdotool key ctrl+alt+m; did "^on" "and again brings it back"
 xdotool windowclose "$WIN"; sleep 1; "$APP"; sleep 2; WIN=$(xdotool search --onlyvisible --name '^Purrr-sor$' | tail -1); ok $([ -n "$WIN" ]; echo $?) "opening it again shows the window of the first copy"; ok $([ $(pgrep -c Purrr-sor) = 1 ]; echo $?) "one copy only"

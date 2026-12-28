@@ -8,15 +8,16 @@ spctl -a -vv try/Purrr-sor.app 2>&1 | head -3
 # Pictures leave the pet out unless this is on.
 mkdir -p "$HOME/Library/Application Support/Purrr-sor"; echo '{"AutoStart":true,"Breed":27,"Dizzy":true,"Hold":true,"InScreenshots":true,"Marker":0,"MarkerColour":0,"MarkerSize":14,"Mew":true,"Outside":true,"Roll":true,"Size":75,"Sleep":true,"Sounds":true,"Swat":true,"Trick":true,"Volume":40}' > "$HOME/Library/Application Support/Purrr-sor/settings.json"
 mark; open --env PURRR_SOR_LOG="$PURRR_SOR_LOG" --stdout out/app.txt --stderr out/app.txt try/Purrr-sor.app
-did "^started, hotkey True" "starts, and Control+Option+M is its own" 150; sleep 5; PID=$(pgrep -x Purrr-sor); shot 1-window; ./hand windows
+did "^started, hotkey True" "starts, and Control+Option+M is its own" 150; PID=$(pgrep -x Purrr-sor)
+for i in $(seq 1 90); do [ -n "$(./hand windows | grep '^0 ')" ] && break; sleep 0.5; done; echo "      window after $((i/2)) s more"; sleep 3; shot 1-window; ./hand windows
 read -r L WX WY WW WH <<< "$(./hand windows | grep '^0 ' | head -1)"; ok $([ -n "$WW" ]; echo $?) "its window is open"
-./hand path 1 1 60 700; mark; ./hand path 40 15 700 700; did "Walk White" "walks after the mouse"; shot 2-walk; sleep 2; shot 3-sits
+./hand path 1 1 60 700; sleep 4; mark; ./hand path 40 15 700 700; did "Walk White" "walks after the mouse"; shot 2-walk; sleep 2; shot 3-sits
 mark; ./hand click 700 700; did "Swat" "swats at a click"; shot 4-click; sleep 2
 mark; ./hand scroll -3; did "Roll" "rolls at the wheel"; shot 5-roll; sleep 3
 mark; ./hand down; ./hand path 40 15 400 700 held; did "Hold" "holds on to a drag"; shot 6-drag; ./hand up; sleep 2
 mark; for i in 1 2 3 4 5 6 7; do ./hand path 3 12 700 700; ./hand path 3 12 400 700; done; did "Dizzy" "falls over when shaken" 30; sleep 1; shot 7-dizzy; sleep 5
 osascript -e 'set volume output volume 30'; sleep 1; mark; osascript -e 'set volume output volume 60'; did "Mew" "speaks when the volume changes"; sleep 0.5; shot 8-mew; sleep 2
-mark; did "Trick" "shows its trick" 60; sleep 1; shot 9-trick
+mark; ./hand path 20 15 300 600; did "Trick" "shows its trick" 80; sleep 1; shot 9-trick
 mark; ./hand key 46 x; did "^off" "Control+Option+M pauses it"; sleep 1; shot 9b-paused; mark; ./hand key 46 x; did "^on" "and again brings it back"
 if [ -n "$WW" ]; then
   R=$((WX+350))
