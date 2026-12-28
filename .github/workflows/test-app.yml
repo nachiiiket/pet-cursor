@@ -1,0 +1,34 @@
+# Puts the Mac app together and tries the Mac and Linux apps on real machines: moves the mouse, clicks, scrolls, takes pictures.
+# Started by hand. The builds come from a pre-release of this repository; the finished Mac files go back to it.
+name: Test the app
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: "Pre-release that holds the builds", required: true, default: "unix-test" }
+permissions: { contents: write }
+env: { TAG: "${{ inputs.tag }}", GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}" }
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release download "$TAG" -p 'Purrr-sor-linux-x64.tar.gz' && tar xzf Purrr-sor-linux-x64.tar.gz
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb openbox picom xdotool imagemagick x11-utils xterm dbus-x11 > /dev/null
+      - run: xvfb-run -a -s "-screen 0 1280x800x24" dbus-run-session bash test/linux.sh "$PWD/Purrr-sor/Purrr-sor"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: linux, path: out }
+  mac:
+    strategy: { fail-fast: false, matrix: { include: [ { os: macos-15, arch: arm64 }, { os: macos-15-intel, arch: x64 } ] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release download "$TAG" -p 'Purrr-sor-osx-${{ matrix.arch }}.tar.gz'
+      - run: bash test/mac-app.sh "Purrr-sor-osx-${{ matrix.arch }}.tar.gz" "Purrr-sor-mac-${{ matrix.arch }}.zip"
+      - run: bash test/mac.sh "Purrr-sor-mac-${{ matrix.arch }}.zip"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "mac-${{ matrix.arch }}", path: out }
+      - run: gh release upload "$TAG" "Purrr-sor-mac-${{ matrix.arch }}.zip" --clobber
