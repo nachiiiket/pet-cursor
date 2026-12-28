@@ -109,8 +109,8 @@ class Film {
     // From memory, so that a jump to another move takes no trip to the server.
     this.loaded = ready.then(() => fetch('animals/' + file + '.mp4')).then(r => { if (!r.ok) throw Error(file); return r.blob(); }).then(b => new Promise((yes, no) => {
       if (this.closed) return no(Error('closed'));
-      v.onerror = () => no(Error('cannot play ' + file)); v.onloadeddata = () => { this.ready = this.fresh = true; yes(this); };
-      v.src = this.url = URL.createObjectURL(b);
+      v.onerror = () => no(Error('cannot play ' + file)); v.onloadeddata = () => { v.pause(); this.ready = this.fresh = true; yes(this); };
+      v.src = this.url = URL.createObjectURL(b); this.play();   // an iPhone loads nothing before it is told to play
     }));
     this.loaded.catch(() => {});
     if (v.requestVideoFrameCallback) { const seen = (_, m) => { this.time = m.mediaTime; this.fresh = true; if (!this.closed) v.requestVideoFrameCallback(seen); }; v.requestVideoFrameCallback(seen); }
@@ -200,7 +200,7 @@ function start(animals, films) {
   $('tries').onclick = e => { const b = e.target.closest('button'); if (b && !show.go) play(b.dataset.act); };
   tries.forEach(a => { const b = a.canvas.parentNode; b.onpointerenter = () => { a.over = true; a.t = 0; }; b.onpointerleave = () => { a.over = false; }; });
   const POSE = { sit: 1, walk: .1, swat: .13, roll: .35, hold: 0, dizzy: 1.9, sleep: 0, mew: .45, trick: 1.7 };   // the moment each button shows
-  let stageSeen = false, film = null, coming = null;   // the film on the stage, and the one that waits for its turn
+  let stageSeen = false, film = null, coming = null, onStage = null;   // the film on the stage, the one that waits for its turn, and the animal that is there
   // Jumps to a part of the film. The last picture melts into the new one, so no jump is seen.
   function play(name, from = 0) {
     show.part = name; show.t = 0;
@@ -220,11 +220,12 @@ function start(animals, films) {
   }
   function enter() {   // the waiting film takes the stage
     film?.close(); film = coming; coming = null; show.go = ''; show.mix = 1;
+    const same = onStage === pet; onStage = pet;   // its film takes over from its small pictures
     const box = film?.box || [-115, -178, 230, 228];   // without films it plays the small pictures
     stage.width = film ? film.w : W; stage.height = film ? film.h : H; stage.sheet = null;
     Object.assign(stage.style, { left: (box[0] + 115) / 2.3 + '%', top: (box[1] + 178) / 2.28 + '%', width: box[2] / 2.3 + '%', height: box[3] / 2.28 + '%', transform: '' });
     dress();
-    if (!film || calm.matches || !stageSeen) return play('sit');
+    if (!film || calm.matches || !stageSeen || same) return play('sit');
     const speed = 300 * stand.clientWidth / 230;   // as fast as its legs go
     show.x = scenery.clientWidth * .9; show.speed = speed; show.go = 'in';
     play('walk', 3 - show.x / speed);
@@ -301,7 +302,7 @@ function start(animals, films) {
   const wants = (a, yes) => {
     if (yes === a.asked || yes && calm.matches && a.info.file) return;
     a.asked = yes;
-    if (!yes) { a.sheet?.close(); a.film?.close(); a.sheet = a.film = a.canvas.sheet = null; return; }   // only the neighbours stay in memory
+    if (!yes) { a.sheet?.close(); a.film?.close(); a.sheet = a.film = a.canvas.sheet = null; return; }   // the day is out of sight: free the memory
     if (a.info.file) { const f = a.film = new Film(a.info.file, a.info); f.video.loop = true; f.loaded.catch(() => {}); }
     else unpack('day-' + a.act).then(b => { if (!a.asked) return b.close(); a.sheet = b; if (calm.matches) part(a.canvas, b, a.info.n >> 1, a.info.cols); }, () => { a.asked = false; });
   };
@@ -321,7 +322,7 @@ function start(animals, films) {
     paws.forEach((b, i) => { b.className = i <= cam + .3 ? 'on' : ''; if (i === now) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
     acts.forEach((a, i) => {
       const off = i - cam, seen = inView && Math.abs(off) < .999;
-      wants(a, Math.abs(i - q) < 2.2);
+      wants(a, true);
       a.el.style.visibility = seen ? 'visible' : 'hidden';
       if (!seen) { if (a.seen && a.film) a.film.video.pause(); a.seen = false; return; }
       if (!a.seen) { a.seen = true; a.t = 0; if (a.film?.ready) a.film.video.currentTime = 0; }
@@ -358,7 +359,8 @@ function start(animals, films) {
       a.canvas.style.transform = f < 0 ? 'scaleX(-1)' : '';
       if (a.sheet) part(a.canvas, a.sheet, index, a.info.cols);
       if (!f0?.ready) return;
-      f0.play();
+      // Only the scene in the middle plays: two films at once cost pictures while scrolling.
+      if (i === now) f0.play(); else { f0.video.pause(); if (a.canvas.pen) return; }
       if (f0.look()) f0.show(c => { const g = a.canvas.pen ||= a.canvas.getContext('2d'); g.clearRect(0, 0, f0.w, f0.h); g.drawImage(c, 0, 0); a.canvas.style.background = ''; });
     });
   }
@@ -396,10 +398,11 @@ function start(animals, films) {
     for (const b of $('menu').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.i == i);
     $('offer-text').textContent = next.free ? 'The white rat is free. Try any of the others here first.' : `You are trying the ${next.name}. In the app it stays inside the window until you unlock it.`;
     if (tell) $('say').textContent = next.name + ' is now the pet on this page.';
-    wanted = next;
+    wanted = next; coming?.close(); coming = null;
     unpack(next.file).then(async b => {
       if (wanted !== next) { b.close(); return; }   // another animal was picked meanwhile
       sheet?.close(); sheet = b; pet = next;
+      if (!film) enter();   // the small pictures until the film is there
       if (film && stageSeen && !calm.matches) { if (show.go !== 'out') { show.go = 'out'; show.x = parseFloat(show.x) || 0; show.speed = 300 * stand.clientWidth / 230; play('walk'); } }   // it walks off first
       await close;
       if (wanted !== next) return;
@@ -468,7 +471,7 @@ function start(animals, films) {
     requestAnimationFrame(frame);
   }
   if (calm.matches) {   // no movement: every preview is one picture
-    const pose = () => { if (sheet) { for (const a of tries) act(a.canvas, sheet, a.act, POSE[a.act], pet, true); scenes(0); } };
+    const pose = () => { if (sheet) { if (!film) act(stage, sheet, show.part, POSE[show.part], pet, true); for (const a of tries) act(a.canvas, sheet, a.act, POSE[a.act], pet, true); scenes(0); } };
     setInterval(pose, 500);
   } else requestAnimationFrame(frame);
 }
