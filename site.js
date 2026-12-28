@@ -370,6 +370,14 @@ function start(animals) {
 }
 
 // The app reads the same file to find the payment server. Buying is closed while it names none.
+// The big buttons offer the version for this computer. A page cannot see which chip a Mac has, so there they lead to the list.
+{
+  const ua = navigator.userAgent, mac = /Macintosh/.test(ua) && navigator.maxTouchPoints < 2, linux = /Linux/.test(ua) && !/Android|CrOS/.test(ua);
+  if (mac || linux) for (const a of document.querySelectorAll('[data-download]')) {
+    a.textContent = mac ? 'Get it for Mac' : 'Get it for Linux';
+    a.href = mac ? '#files' : a.href.replace('.exe', '-linux-x64.tar.gz');
+  }
+}
 fetch('app.json').then(r => r.json()).then(shop => { $('buy-soon').hidden = !!shop.service; });
 
 fetch('animals.json').then(r => r.json()).then(start);
