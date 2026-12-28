@@ -42,7 +42,7 @@ main>section>*{z-index:2}
 
 .kingdom,.moves,.questions{background:none}
 .app{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 24px 60px -24px #12302e73;margin-top:30px}
-.stage{background:linear-gradient(var(--wall) 0 62%,var(--floor) 62%);color:#fff;padding:24px;display:flex;flex-direction:column}
+.stage{overflow:hidden;background:linear-gradient(var(--wall) 0 62%,var(--floor) 62%);color:#fff;padding:24px;display:flex;flex-direction:column}
 .stage strong{font-size:28px}.stage canvas{width:min(100%,368px);height:auto;align-self:center;margin-top:auto}
 .stage p{margin:14px 0 8px;color:var(--soft)}
 .tries{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}

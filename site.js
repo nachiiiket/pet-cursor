@@ -45,6 +45,14 @@ function still(act, t, animal, loop) {
 }
 const slide = (animal, index) => animal.roll[index - ACTS.roll[0]] * UNIT;
 
+// In a preview it rolls a third of a turn to each side, over exactly the ground it turns over. More would take the elephant off the edge.
+function sway(canvas, animal, t) {
+  const n = ACTS.roll[1], far = n / 3, k = Math.floor(t / ACTS.roll[2]) % (4 * far), turn = k <= far ? k : k <= 3 * far ? 2 * far - k : k - 4 * far;
+  const at = turn < 0 ? turn + n : turn, full = animal.roll[n - 1] * n / (n - 1);
+  canvas.style.transform = `translateX(${(animal.roll[at] - (turn < 0 ? full : 0)) * UNIT / W * 100}%)`;
+  return ACTS.roll[0] + at;
+}
+
 function start(animals) {
   let pet = animals[0], sheet = null, wanted = null;
 
@@ -103,11 +111,11 @@ function start(animals) {
   function preview(dt) {
     show.t += dt;
     if (show.act === 'walk' && show.t > 3 || show.act === 'sleep' && show.t > 5 || show.act === 'hold' && show.t > 2.5) show.act = 'sit';
-    let i = still(show.act, show.t, pet);
+    const rolling = show.act === 'roll' && show.t < 4 / 3 * ACTS.roll[1] * ACTS.roll[2];
+    let i = rolling ? sway(stage, pet, show.t) : show.act === 'roll' ? null : still(show.act, show.t, pet);
+    if (!rolling) stage.style.transform = '';
     if (i === null) { show.act = 'sit'; show.t = 0; i = still('sit', 0, pet); }
     draw(stage, sheet, i, false);
-    const across = show.act === 'roll' ? slide(pet, i) + 58 * Math.min(1, show.t * 3, (2.2 - show.t) * 3) : 0;
-    stage.style.transform = across ? `translateX(${across}px)` : '';
   }
 
   // ---- the eight moves, each acted by another animal ----
@@ -198,7 +206,7 @@ function start(animals) {
     if (sheet && stageSeen) preview(dt);
     for (const a of acts) if (a.seen && moves) {
       a.t += dt;
-      const i = still(a.act, a.act === 'swat' ? Math.min(a.t % 1.3, .57) : a.t, a.animal, true);
+      const i = a.act === 'roll' ? sway(a.canvas, a.animal, a.t) : still(a.act, a.act === 'swat' ? Math.min(a.t % 1.3, .57) : a.t, a.animal, true);
       draw(a.canvas, moves, i + a.shift, false);
     }
     requestAnimationFrame(frame);
