@@ -19,17 +19,17 @@ const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const LOCK = '<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg>';
 
-const sheets = {};
-const sheet = a => sheets[a.file] ||= Object.assign(new Image(), { src: 'animals/' + a.file + '.webp' });
-const ready = a => sheet(a).complete && sheet(a).naturalWidth > 0;
+// Sheets are unpacked away from the main thread and stay unpacked, so playing them costs one small copy.
+const unpack = file => fetch('animals/' + file + '.webp').then(r => { if (!r.ok) throw Error(file); return r.blob(); }).then(createImageBitmap);
 
-function draw(canvas, animal, index, flip) {
-  const g = canvas.getContext('2d');
+function draw(canvas, sheet, index, flip) {
+  if (canvas.sheet === sheet && canvas.index === index && canvas.flip === flip) return;   // the same picture is still up
+  canvas.sheet = sheet; canvas.index = index; canvas.flip = flip;
+  const g = canvas.pen ||= canvas.getContext('2d');
   g.setTransform(1, 0, 0, 1, 0, 0);
   g.clearRect(0, 0, canvas.width, canvas.height);
-  const k = canvas.width / W;
-  g.setTransform(flip ? -k : k, 0, 0, k, flip ? canvas.width : 0, 0);
-  g.drawImage(sheet(animal), index % COLS * W, (index / COLS | 0) * H, W, H, 0, 0, W, H);
+  if (flip) g.setTransform(-1, 0, 0, 1, W, 0);
+  g.drawImage(sheet, index % COLS * W, (index / COLS | 0) * H, W, H, 0, 0, W, H);
 }
 
 // One picture of an act at a time, for the previews. Looping acts repeat; the others end and return null.
@@ -46,7 +46,7 @@ function still(act, t, animal, loop) {
 const slide = (animal, index) => animal.roll[index - ACTS.roll[0]] * UNIT;
 
 function start(animals) {
-  let pet = animals[0];
+  let pet = animals[0], sheet = null, wanted = null;
 
   // ---- the animal that follows the pointer ----
   const body = $('pet'), S = 0.8;   // drawn size against the picture
@@ -92,7 +92,7 @@ function start(animals) {
     let i = p.act === 'walk' ? p.dir * 12 + Math.floor(p.dist / pet.stride * 12) % 12 : still(p.act, p.t, pet);
     if (i === null) { p.act = 'sit'; p.t = 4; i = still('sit', 0, pet); }
     const x = p.x + (p.act === 'roll' ? slide(pet, i) * S : 0);
-    draw(body, pet, i, p.flip);
+    draw(body, sheet, i, p.flip);
     body.style.transform = `translate(${x - (p.flip ? W - FOOT_X : FOOT_X) * S}px,${p.y - FOOT_Y * S}px)`;
   }
 
@@ -105,16 +105,25 @@ function start(animals) {
     if (show.act === 'walk' && show.t > 3 || show.act === 'sleep' && show.t > 5 || show.act === 'hold' && show.t > 2.5) show.act = 'sit';
     let i = still(show.act, show.t, pet);
     if (i === null) { show.act = 'sit'; show.t = 0; i = still('sit', 0, pet); }
-    draw(stage, pet, i, false);
+    draw(stage, sheet, i, false);
     const across = show.act === 'roll' ? slide(pet, i) + 58 * Math.min(1, show.t * 3, (2.2 - show.t) * 3) : 0;
     stage.style.transform = across ? `translateX(${across}px)` : '';
   }
 
   // ---- the eight moves, each acted by another animal ----
   const cast = ['Fox', 'White rat', 'Panda', 'Red panda', 'Husky', 'Black cat', 'Lion', 'Elephant'].map(n => animals.find(a => a.name === n));
-  $('moves-list').innerHTML = MOVES.map(([, , you, it], i) => `<li class="move"><canvas width="368" height="366" role="img" aria-label="${cast[i].name}"></canvas><b>${you}</b><span>${it}</span></li>`).join('');
-  const acts = [...$('moves-list').querySelectorAll('canvas')].map((canvas, i) => ({ canvas, act: MOVES[i][0], animal: cast[i], seen: false, t: 0 }));
-  const watch = new IntersectionObserver(list => { for (const e of list) { const a = acts.find(a => a.canvas === e.target); a.seen = e.isIntersecting; if (a.seen) sheet(a.animal); } }, { rootMargin: '200px' });
+  $('moves-list').innerHTML = MOVES.map(([, , you, it], i) => `<li class="move"><canvas width="184" height="183" role="img" aria-label="${cast[i].name}"></canvas><b>${you}</b><span>${it}</span></li>`).join('');
+  // Their pictures share one sheet, act after act in the order of MOVES.
+  let first = 0, moves = null, asked = false;
+  const acts = [...$('moves-list').querySelectorAll('canvas')].map((canvas, i) => {
+    const a = { canvas, act: MOVES[i][0], animal: cast[i], shift: first - ACTS[MOVES[i][0]][0], seen: false, t: 0 };
+    first += ACTS[a.act][1];
+    return a;
+  });
+  const watch = new IntersectionObserver(list => {
+    for (const e of list) acts.find(a => a.canvas === e.target).seen = e.isIntersecting;
+    if (!asked && acts.some(a => a.seen)) { asked = true; unpack('moves').then(b => { moves = b; }, () => { asked = false; }); }
+  }, { rootMargin: '300px' });
   acts.forEach(a => watch.observe(a.canvas));
   let stageSeen = false;
   new IntersectionObserver(l => { stageSeen = l[0].isIntersecting; }).observe(stage);
@@ -122,18 +131,20 @@ function start(animals) {
   // ---- the menu ----
   const tile = (a, i) => `<button type="button" data-i="${i}" aria-pressed="false"><i class="face" style="background-position:${i % 7 / 6 * 100}% ${(i / 7 | 0) / 3 * 100}%"></i>${a.name}${a.free ? '' : LOCK + '<span class="skip">, premium</span>'}</button>`;
   $('menu').innerHTML = '<h3>Free</h3><div class="grid">' + animals.map((a, i) => a.free ? tile(a, i) : '').join('') + '</div><h3>Premium</h3><div class="grid">' + animals.map((a, i) => a.free ? '' : tile(a, i)).join('') + '</div>';
-  $('line-up').innerHTML = ['Fox', 'Giraffe', 'Black cat', 'White rat', 'Elephant', 'Tiger', 'Husky'].map(n => {
-    const i = animals.findIndex(a => a.name === n);
-    return `<button type="button" data-i="${i}" aria-label="${n}"><i style="background-position:${i % 7 / 6 * 100}% ${(i / 7 | 0) / 3 * 100}%"></i></button>`;
-  }).join('');
   function choose(i, tell) {
     const next = animals[i];
     for (const b of $('menu').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.i == i);
     $('stage-name').textContent = next.name;
     $('offer-text').textContent = next.free ? 'The white rat is free. Try any of the others here first.' : `You are trying the ${next.name}. In the app it stays inside the window until you unlock it.`;
     if (tell) $('say').textContent = next.name + ' is now the pet on this page.';
-    const swap = () => { pet = next; if (tell) { show.act = 'trick'; show.t = 0; } if (calm.matches) preview(0); };
-    if (ready(next)) swap(); else sheet(next).addEventListener('load', swap, { once: true });
+    wanted = next;
+    unpack(next.file).then(b => {
+      if (wanted !== next) { b.close(); return; }   // another animal was picked meanwhile
+      if (sheet) sheet.close();   // only one animal is kept unpacked: a sheet takes 28 MB
+      sheet = b; pet = next;
+      if (tell) { show.act = 'trick'; show.t = 0; }
+      if (calm.matches) preview(0);
+    }, () => { if (tell) $('say').textContent = next.name + ' could not be loaded. Try again.'; });
   }
   for (const id of ['menu', 'line-up']) $(id).onclick = e => { const b = e.target.closest('button[data-i]'); if (b) choose(+b.dataset.i, true); };
   choose(0, false);
@@ -180,16 +191,20 @@ function start(animals) {
   new ResizeObserver(() => { const w = document.body.clientWidth, h = document.body.clientHeight; if (w !== wide || Math.abs(h - tall) > 4) { wide = w; tall = h; lay(); } }).observe(document.body);
 
   // ---- one clock for everything ----
-  let last = performance.now(), drawn = false;
+  let last = performance.now();
   function frame(now) {
     const dt = Math.min(.05, (now - last) / 1000); last = now;
-    if (on && m.seen && ready(pet)) { follow(dt); body.style.visibility = 'visible'; }
-    if (ready(pet) && stageSeen) preview(dt);
-    for (const a of acts) if (a.seen && ready(a.animal)) { a.t += dt; draw(a.canvas, a.animal, still(a.act, a.t % (a.act === 'swat' ? 1.3 : 1e9), a.animal, a.act !== 'swat') ?? ACTS.sit[0], false); }
+    if (on && m.seen && sheet) { follow(dt); body.style.visibility = 'visible'; }
+    if (sheet && stageSeen) preview(dt);
+    for (const a of acts) if (a.seen && moves) {
+      a.t += dt;
+      const i = still(a.act, a.act === 'swat' ? Math.min(a.t % 1.3, .57) : a.t, a.animal, true);
+      draw(a.canvas, moves, i + a.shift, false);
+    }
     requestAnimationFrame(frame);
   }
   if (calm.matches) {   // no movement: every preview is one picture
-    const pose = () => { if (ready(pet)) preview(0); for (const a of acts) if (ready(a.animal) && a.seen) draw(a.canvas, a.animal, ACTS[a.act][0] + (ACTS[a.act][1] >> 1), false); };
+    const pose = () => { if (sheet) preview(0); if (moves) for (const a of acts) draw(a.canvas, moves, ACTS[a.act][0] + a.shift + (ACTS[a.act][1] >> 1), false); };
     setInterval(pose, 500);
   } else requestAnimationFrame(frame);
 }

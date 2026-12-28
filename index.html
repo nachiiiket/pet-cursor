@@ -12,8 +12,11 @@
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;700&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="animals/line-up.webp">
+<link rel="preload" as="fetch" href="animals.json" crossorigin>
+<script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -38,7 +41,15 @@
     <p class="actions"><a class="button" data-download href="#download">Get it for Windows</a> <a class="button plain" href="#kingdom">Choose an animal</a></p>
     <p class="small">The white rat is free. All 28 animals cost $2.79 once, tax included.</p>
   </div>
-  <div class="line-up" id="line-up" role="group" aria-label="Pick a pet for this page"></div>
+  <div class="line-up" id="line-up" role="group" aria-label="Pick a pet for this page">
+    <button type="button" data-i="18" aria-label="Fox"><i style="background-position:0.000% 0"></i></button>
+    <button type="button" data-i="27" aria-label="Giraffe"><i style="background-position:16.667% 0"></i></button>
+    <button type="button" data-i="13" aria-label="Black cat"><i style="background-position:33.333% 0"></i></button>
+    <button type="button" data-i="0" aria-label="White rat"><i style="background-position:50.000% 0"></i></button>
+    <button type="button" data-i="26" aria-label="Elephant"><i style="background-position:66.667% 0"></i></button>
+    <button type="button" data-i="24" aria-label="Tiger"><i style="background-position:83.333% 0"></i></button>
+    <button type="button" data-i="16" aria-label="Husky"><i style="background-position:100.000% 0"></i></button>
+  </div>
 </section>
 
 <section class="kingdom" id="kingdom">
@@ -47,7 +58,7 @@
   <div class="app" role="group" aria-label="Try the app">
     <div class="stage">
       <strong id="stage-name">White rat</strong>
-      <canvas id="stage" width="368" height="366" role="img" aria-label="Preview of the chosen animal"></canvas>
+      <canvas id="stage" width="184" height="183" role="img" aria-label="Preview of the chosen animal"></canvas>
       <p>See each move</p>
       <div class="tries" id="tries"></div>
     </div>
@@ -109,6 +120,5 @@
 </footer>
 <canvas id="pet" width="184" height="183" aria-hidden="true"></canvas>
 <p id="say" class="skip" aria-live="polite"></p>
-<script src="site.js"></script>
 </body>
 </html>
