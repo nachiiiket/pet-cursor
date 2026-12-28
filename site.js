@@ -5,19 +5,19 @@ const DOWNLOAD = '';
 const W = 184, H = 183, COLS = 16, FOOT_X = 92, FOOT_Y = 142.4, UNIT = 0.8;   // one picture, and where the animal stands in it
 // Where each act starts on the sheet, how many pictures it has, and seconds for each.
 const ACTS = { walk: [0, 12], sit: [60, 12, .12], swat: [72, 14, 1 / 24], roll: [86, 24, 1.1 / 24], trick: [110, 36], dizzy: [146, 28, 3.4 / 28], sleep: [174, 10, .123], mew: [184, 14, 1.2 / 14], hold: [198, 8, .12] };
+// Act and button name, in the order of the moves in index.html.
 const MOVES = [
-  ['walk', 'Move', 'Move the mouse', 'It trots or runs after your pointer and sits down beside it.'],
-  ['swat', 'Click', 'Click', 'It swats the exact spot, with sparks and a ring where the paw lands.'],
-  ['roll', 'Scroll', 'Scroll', 'It tucks in and rolls over the floor, out and back.'],
-  ['hold', 'Drag', 'Drag', 'It holds on with both front paws until you let go.'],
-  ['dizzy', 'Shake', 'Shake the mouse', 'It spins, falls over and sees stars.'],
-  ['sleep', 'Rest', 'Stop for a while', 'It curls up and goes to sleep.'],
-  ['mew', 'Volume', 'Press a volume key', 'It speaks up in its own voice.'],
-  ['trick', 'Trick', 'Let it settle', 'It shows the one trick its kind is known for.'],
+  ['walk', 'Move'],
+  ['swat', 'Click'],
+  ['roll', 'Scroll'],
+  ['hold', 'Drag'],
+  ['dizzy', 'Shake'],
+  ['sleep', 'Rest'],
+  ['mew', 'Volume'],
+  ['trick', 'Trick'],
 ];
 const $ = id => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const LOCK = '<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg>';
 
 // Sheets are unpacked away from the main thread and stay unpacked, so playing them costs one small copy.
 const unpack = file => fetch('animals/' + file + '.webp').then(r => { if (!r.ok) throw Error(file); return r.blob(); }).then(createImageBitmap);
@@ -120,7 +120,6 @@ function start(animals) {
 
   // ---- the eight moves, each acted by another animal ----
   const cast = ['Fox', 'White rat', 'Panda', 'Red panda', 'Husky', 'Black cat', 'Lion', 'Elephant'].map(n => animals.find(a => a.name === n));
-  $('moves-list').innerHTML = MOVES.map(([, , you, it], i) => `<li class="move"><canvas width="184" height="183" role="img" aria-label="${cast[i].name}"></canvas><b>${you}</b><span>${it}</span></li>`).join('');
   // Their pictures share one sheet, act after act in the order of MOVES.
   let first = 0, moves = null, asked = false;
   const acts = [...$('moves-list').querySelectorAll('canvas')].map((canvas, i) => {
@@ -137,8 +136,6 @@ function start(animals) {
   new IntersectionObserver(l => { stageSeen = l[0].isIntersecting; }).observe(stage);
 
   // ---- the menu ----
-  const tile = (a, i) => `<button type="button" data-i="${i}" aria-pressed="false"><i class="face" style="background-position:${i % 7 / 6 * 100}% ${(i / 7 | 0) / 3 * 100}%"></i>${a.name}${a.free ? '' : LOCK + '<span class="skip">, premium</span>'}</button>`;
-  $('menu').innerHTML = '<h3>Free</h3><div class="grid">' + animals.map((a, i) => a.free ? tile(a, i) : '').join('') + '</div><h3>Premium</h3><div class="grid">' + animals.map((a, i) => a.free ? '' : tile(a, i)).join('') + '</div>';
   function choose(i, tell) {
     const next = animals[i];
     for (const b of $('menu').querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.i == i);

@@ -60,7 +60,7 @@ main>section>*{z-index:2}
 .moves ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 24px}
 .move{background:none;display:flex;flex-direction:column}
 .move canvas{width:100%;max-width:230px;height:auto;margin-left:-14px}
-.move b{font-family:Gabarito,sans-serif;font-size:21px;line-height:1.15}.move span{display:block}
+.move h3{font-family:Gabarito,sans-serif;font-size:21px;line-height:1.15}.move span{display:block}
 
 .price{background:var(--orange);color:#1a1207}
 .price h2{max-width:20ch;margin-left:max(0px,calc((100% - 1200px)/2))}

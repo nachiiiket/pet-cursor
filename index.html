@@ -3,12 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<title>Pet Cursor: an animal that follows your mouse</title>
-<meta name="description" content="Pet Cursor puts a small animal next to your Windows mouse pointer. The white rat is free. One payment of $2.79 unlocks all 28 animals.">
-<meta property="og:title" content="Pet Cursor">
+<title>Pet Cursor: a desktop pet for Windows that follows your mouse</title>
+<meta name="description" content="A desktop pet for Windows 10 and 11: a cat, dog, fox, panda or other animal follows your mouse pointer. White rat free, all 28 animals $2.79 once.">
+<link rel="canonical" href="https://nachiiiket.github.io/pet-cursor/">
+<meta property="og:site_name" content="Pet Cursor">
+<meta property="og:url" content="https://nachiiiket.github.io/pet-cursor/">
+<meta property="og:title" content="Pet Cursor: a desktop pet for Windows that follows your mouse">
 <meta property="og:description" content="A small animal that follows your mouse pointer. The white rat is free, all 28 animals cost $2.79 once.">
 <meta property="og:image" content="https://nachiiiket.github.io/pet-cursor/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A fox, a black cat, a white rat, an elephant and a tiger under the words Pet Cursor">
 <meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Pet Cursor", "alternateName": "Purrr-sor", "url": "https://nachiiiket.github.io/pet-cursor/", "image": "https://nachiiiket.github.io/pet-cursor/share.png", "description": "A desktop pet for Windows 10 and 11: a cat, dog, fox, panda or other animal follows your mouse pointer. White rat free, all 28 animals $2.79 once.", "applicationCategory": "DesktopEnhancementApplication", "operatingSystem": "Windows 10, Windows 11", "offers": [{"@type": "Offer", "name": "White rat", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "All 28 animals", "price": "2.79", "priceCurrency": "USD"}]}</script>
 <link rel="icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +45,7 @@
 <section class="hero" id="top">
   <div class="words">
     <h1>Give your mouse pointer a pet</h1>
-    <p>A small animal follows your pointer around Windows. It swats when you click, rolls when you scroll and naps when you stop.</p>
+    <p>Pet Cursor is a desktop pet for Windows. A small animal follows your mouse pointer: it swats when you click, rolls when you scroll and naps when you stop.</p>
     <p class="actions"><a class="button" data-download href="#download">Get it for Windows</a> <a class="button plain" href="#kingdom">Choose an animal</a></p>
     <p class="small">The white rat is free. All 28 animals cost $2.79 once, tax included.</p>
   </div>
@@ -54,7 +62,7 @@
 
 <section class="kingdom" id="kingdom">
   <h2>Animal Kingdom</h2>
-  <p>Pick any of the 28 animals. It walks onto this page and follows your pointer, exactly as it moves in the app.</p>
+  <p>13 cats, 4 dogs and 11 other animals, from a hamster to an elephant. Pick one: it walks onto this page and follows your pointer, exactly as it moves in the app.</p>
   <div class="app" role="group" aria-label="Try the app">
     <div class="stage">
       <strong id="stage-name">White rat</strong>
@@ -67,14 +75,56 @@
         <div><h3>All 28 animals, $2.79 once</h3><p id="offer-text"></p></div>
         <a class="button" href="#price">Unlock all animals</a>
       </div>
-      <div id="menu"></div>
+      <div id="menu">
+        <h3>Free</h3><div class="grid">
+        <button type="button" data-i="0" aria-pressed="false"><i class="face" style="background-position:0.000% 0.000%"></i>White rat</button>
+        </div>
+        <h3>Premium</h3><div class="grid">
+        <button type="button" data-i="1" aria-pressed="false"><i class="face" style="background-position:16.667% 0.000%"></i>Ginger tabby<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="2" aria-pressed="false"><i class="face" style="background-position:33.333% 0.000%"></i>Tuxedo<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="3" aria-pressed="false"><i class="face" style="background-position:50.000% 0.000%"></i>Siamese<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="4" aria-pressed="false"><i class="face" style="background-position:66.667% 0.000%"></i>Persian<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="5" aria-pressed="false"><i class="face" style="background-position:83.333% 0.000%"></i>Maine coon<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="6" aria-pressed="false"><i class="face" style="background-position:100.000% 0.000%"></i>Sphynx<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="7" aria-pressed="false"><i class="face" style="background-position:0.000% 33.333%"></i>Scottish fold<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="8" aria-pressed="false"><i class="face" style="background-position:16.667% 33.333%"></i>Munchkin<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="9" aria-pressed="false"><i class="face" style="background-position:33.333% 33.333%"></i>Bengal<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="10" aria-pressed="false"><i class="face" style="background-position:50.000% 33.333%"></i>Calico<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="11" aria-pressed="false"><i class="face" style="background-position:66.667% 33.333%"></i>British blue<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="12" aria-pressed="false"><i class="face" style="background-position:83.333% 33.333%"></i>Bombay<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="13" aria-pressed="false"><i class="face" style="background-position:100.000% 33.333%"></i>Black cat<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="14" aria-pressed="false"><i class="face" style="background-position:0.000% 66.667%"></i>Shiba Inu<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="15" aria-pressed="false"><i class="face" style="background-position:16.667% 66.667%"></i>Corgi<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="16" aria-pressed="false"><i class="face" style="background-position:33.333% 66.667%"></i>Husky<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="17" aria-pressed="false"><i class="face" style="background-position:50.000% 66.667%"></i>Beagle<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="18" aria-pressed="false"><i class="face" style="background-position:66.667% 66.667%"></i>Fox<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="19" aria-pressed="false"><i class="face" style="background-position:83.333% 66.667%"></i>Red panda<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="20" aria-pressed="false"><i class="face" style="background-position:100.000% 66.667%"></i>Raccoon<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="21" aria-pressed="false"><i class="face" style="background-position:0.000% 100.000%"></i>Rabbit<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="22" aria-pressed="false"><i class="face" style="background-position:16.667% 100.000%"></i>Hamster<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="23" aria-pressed="false"><i class="face" style="background-position:33.333% 100.000%"></i>Panda<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="24" aria-pressed="false"><i class="face" style="background-position:50.000% 100.000%"></i>Tiger<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="25" aria-pressed="false"><i class="face" style="background-position:66.667% 100.000%"></i>Lion<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="26" aria-pressed="false"><i class="face" style="background-position:83.333% 100.000%"></i>Elephant<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        <button type="button" data-i="27" aria-pressed="false"><i class="face" style="background-position:100.000% 100.000%"></i>Giraffe<svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg><span class="skip">, premium</span></button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="moves" id="moves">
   <h2>What you do, and what it does</h2>
-  <ul id="moves-list"></ul>
+  <ul id="moves-list">
+    <li class="move"><canvas width="184" height="183" role="img" aria-label="Fox"></canvas><h3>Move the mouse</h3><span>It trots or runs after your pointer and sits down beside it.</span></li>
+    <li class="move"><canvas width="184" height="183" role="img" aria-label="White rat"></canvas><h3>Click</h3><span>It swats the exact spot, with sparks and a ring where the paw lands.</span></li>
+    <li class="move"><canvas width="184" height="183" role="img" aria-label="Panda"></canvas><h3>Scroll</h3><span>It tucks in and rolls over the floor, out and back.</span></li>
+    <li class="move"><canvas width="184" height="183" role="img" aria-label="Red panda"></canvas><h3>Drag</h3><span>It holds on with both front paws until you let go.</span></li>
+    <li class="move"><canvas width="184" height="183" role="img" aria-label="Husky"></canvas><h3>Shake the mouse</h3><span>It spins, falls over and sees stars.</span></li>
+    <li class="move"><canvas width="184" height="183" role="img" aria-label="Black cat"></canvas><h3>Stop for a while</h3><span>It curls up and goes to sleep.</span></li>
+    <li class="move"><canvas width="184" height="183" role="img" aria-label="Lion"></canvas><h3>Press a volume key</h3><span>It speaks up in its own voice.</span></li>
+    <li class="move"><canvas width="184" height="183" role="img" aria-label="Elephant"></canvas><h3>Let it settle</h3><span>It shows the one trick its kind is known for.</span></li>
+  </ul>
 </section>
 
 <section class="price" id="price">
@@ -89,7 +139,7 @@
     <div class="all">
       <h3>All 28 animals</h3>
       <p class="sum">$2.79 <span>once, tax included</span></p>
-      <ul><li>12 more cats, including the black cat, plus dogs, wild animals, a rabbit and a hamster</li><li>Use any of them everywhere, not only in the app window</li><li>No subscription. Sign in with your Google account and they are yours on your next PC too</li></ul>
+      <ul><li>13 cats, including the black cat, plus dogs, wild animals, a rabbit and a hamster</li><li>Use any of them everywhere, not only in the app window</li><li>No subscription. Sign in with your Google account and they are yours on your next PC too</li></ul>
       <ol aria-label="How to buy"><li>Open the app and press <b>Unlock all animals</b></li><li>Sign in with Google in your browser</li><li>Pay with Dodo Payments. The locks open by themselves</li></ol>
     </div>
   </div>
@@ -105,6 +155,8 @@
 
 <section class="questions" id="questions">
   <h2>Questions</h2>
+  <details><summary>Does it work on Windows 11, Mac or Chromebook?</summary><p>It works on Windows 10 and Windows 11. There is no version for Mac, Chromebook or phones.</p></details>
+  <details><summary>Is it a browser extension?</summary><p>No. It is a Windows app, so the animal follows your pointer over the desktop and every program, not only inside a browser. It is not related to browser extensions with a similar name.</p></details>
   <details><summary>Will it get in the way of my work?</summary><p>No. Clicks go straight through the animal, and the exact click point stays visible. It leaves when a game or a full-screen video hides the pointer. Ctrl+Alt+M turns it off and on.</p></details>
   <details><summary>Windows says it does not know this app. Why?</summary><p>The app is new and not signed with a paid certificate, so Windows may show a blue SmartScreen notice the first time. "More info" shows the choice to run it. Only do this with a copy from this page.</p></details>
   <details><summary>How do I get my own pointer back?</summary><p>Quit the app from its window or its icon next to the clock. The app never changes your saved Windows pointer, so signing out of Windows restores it as well.</p></details>
