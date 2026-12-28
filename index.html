@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Pet Cursor: an animal that follows your mouse</title>
+<meta name="description" content="Pet Cursor puts a small animal next to your Windows mouse pointer. The white rat is free. One payment of $2.79 unlocks all 28 animals.">
+<meta property="og:title" content="Pet Cursor">
+<meta property="og:description" content="A small animal that follows your mouse pointer. The white rat is free, all 28 animals cost $2.79 once.">
+<meta property="og:image" content="https://nachiiiket.github.io/pet-cursor/share.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="logo" href="#top"><svg viewBox="-20 -20 40 40" width="30" height="30" aria-hidden="true"><use href="#paw"/></svg>Pet Cursor</a>
+  <nav aria-label="Page">
+    <a href="#kingdom">Animal Kingdom</a><a href="#moves">Moves</a><a href="#price">Price</a><a href="#questions">Questions</a>
+  </nav>
+  <button id="pet-switch" type="button" aria-pressed="true">Pet on this page: on</button>
+</header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="paw">
+  <path d="M0 -1C6 -1 11 5 11 10S6 16 0 14S-11 15 -11 10S-6 -1 0 -1Z"/><ellipse cx="-12.500" cy="-4" rx="4" ry="5.500" transform="rotate(-22 -12.500 -4)"/><ellipse cx="-5" cy="-11" rx="4.200" ry="6"/><ellipse cx="5" cy="-11" rx="4.200" ry="6"/><ellipse cx="12.500" cy="-4" rx="4" ry="5.500" transform="rotate(22 12.500 -4)"/>
+</g></defs></svg>
+<div id="trail" aria-hidden="true"></div>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="words">
+    <h1>Give your mouse pointer a pet</h1>
+    <p>A small animal follows your pointer around Windows. It swats when you click, rolls when you scroll and naps when you stop.</p>
+    <p class="actions"><a class="button" data-download href="#download">Get it for Windows</a> <a class="button plain" href="#kingdom">Choose an animal</a></p>
+    <p class="small">The white rat is free. All 28 animals cost $2.79 once, tax included.</p>
+  </div>
+  <div class="line-up" id="line-up" role="group" aria-label="Pick a pet for this page"></div>
+</section>
+
+<section class="kingdom" id="kingdom">
+  <h2>Animal Kingdom</h2>
+  <p>Pick any of the 28 animals. It walks onto this page and follows your pointer, exactly as it moves in the app.</p>
+  <div class="app" role="group" aria-label="Try the app">
+    <div class="stage">
+      <strong id="stage-name">White rat</strong>
+      <canvas id="stage" width="368" height="366" role="img" aria-label="Preview of the chosen animal"></canvas>
+      <p>See each move</p>
+      <div class="tries" id="tries"></div>
+    </div>
+    <div class="menu">
+      <div class="offer">
+        <div><h3>All 28 animals, $2.79 once</h3><p id="offer-text"></p></div>
+        <a class="button" href="#price">Unlock all animals</a>
+      </div>
+      <div id="menu"></div>
+    </div>
+  </div>
+</section>
+
+<section class="moves" id="moves">
+  <h2>What you do, and what it does</h2>
+  <ul id="moves-list"></ul>
+</section>
+
+<section class="price" id="price">
+  <h2>One animal is free. One payment unlocks the rest.</h2>
+  <div class="plans">
+    <div>
+      <h3>White rat</h3>
+      <p class="sum">$0</p>
+      <ul><li>Use it everywhere on your PC, for as long as you like</li><li>Every move, click point and sound</li><li>Try the other 27 inside the app window</li></ul>
+      <a class="button plain" data-download href="#download">Get it for Windows</a>
+    </div>
+    <div class="all">
+      <h3>All 28 animals</h3>
+      <p class="sum">$2.79 <span>once, tax included</span></p>
+      <ul><li>12 more cats, including the black cat, plus dogs, wild animals, a rabbit and a hamster</li><li>Use any of them everywhere, not only in the app window</li><li>No subscription. Sign in with your Google account and they are yours on your next PC too</li></ul>
+      <ol aria-label="How to buy"><li>Open the app and press <b>Unlock all animals</b></li><li>Sign in with Google in your browser</li><li>Pay with Dodo Payments. The locks open by themselves</li></ol>
+    </div>
+  </div>
+</section>
+
+<section class="get" id="download">
+  <div>
+    <h2>Bring one home</h2>
+    <p id="download-text">The app is called Purrr-sor. It is for Windows 10 and 11, needs no installer, and waits next to the clock when you start your PC.</p>
+    <p class="actions"><a class="button" id="download-link" data-download href="#download">Get it for Windows</a></p>
+  </div>
+</section>
+
+<section class="questions" id="questions">
+  <h2>Questions</h2>
+  <details><summary>Will it get in the way of my work?</summary><p>No. Clicks go straight through the animal, and the exact click point stays visible. It leaves when a game or a full-screen video hides the pointer. Ctrl+Alt+M turns it off and on.</p></details>
+  <details><summary>Windows says it does not know this app. Why?</summary><p>The app is new and not signed with a paid certificate, so Windows may show a blue SmartScreen notice the first time. "More info" shows the choice to run it. Only do this with a copy from this page.</p></details>
+  <details><summary>How do I get my own pointer back?</summary><p>Quit the app from its window or its icon next to the clock. The app never changes your saved Windows pointer, so signing out of Windows restores it as well.</p></details>
+  <details><summary>Does it start with Windows?</summary><p>Yes, quietly, as an icon next to the clock. The switch "Start with Windows" in the app turns that off.</p></details>
+  <details><summary>I bought it. What about my second PC?</summary><p>Install the app there and sign in with the same Google account. Nothing to pay again.</p></details>
+  <details><summary>Who handles the payment and refunds?</summary><p>Dodo Payments sells the app, adds up the tax and sends the receipt. Reply to that receipt to ask for a refund. After a refund the animals lock again and the white rat stays free. Try every animal first, it costs nothing.</p></details>
+</section>
+</main>
+
+<footer>
+  <p>Pet Cursor and Purrr-sor are independent work. The animals are drawn by our own program.</p>
+  <p><a href="privacy.html">Privacy</a> <a href="https://github.com/nachiiiket/pet-cursor/issues">Help</a></p>
+</footer>
+<canvas id="pet" width="184" height="183" aria-hidden="true"></canvas>
+<p id="say" class="skip" aria-live="polite"></p>
+<script src="site.js"></script>
+</body>
+</html>
