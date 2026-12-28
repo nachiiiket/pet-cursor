@@ -3,7 +3,7 @@
 cd "$(dirname "$0")/.."; . test/common.sh
 swiftc -O test/hand.swift -o hand 2>&1 | grep error; rm -rf try; mkdir try; ditto -x -k "$1" try
 shot() { screencapture -x "out/$1.png"; }
-sw_vers -productVersion; system_profiler SPDisplaysDataType | grep -i resolution
+echo "      macOS $(sw_vers -productVersion)"; system_profiler SPDisplaysDataType | grep -i resolution
 spctl -a -vv try/Purrr-sor.app 2>&1 | head -3
 # Pictures leave the pet out unless this is on.
 mkdir -p "$HOME/Library/Application Support/Purrr-sor"; echo '{"AutoStart":true,"Breed":27,"Dizzy":true,"Hold":true,"InScreenshots":true,"Marker":0,"MarkerColour":0,"MarkerSize":14,"Mew":true,"Outside":true,"Roll":true,"Size":75,"Sleep":true,"Sounds":true,"Swat":true,"Trick":true,"Volume":40}' > "$HOME/Library/Application Support/Purrr-sor/settings.json"
