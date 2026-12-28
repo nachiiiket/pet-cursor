@@ -23,6 +23,7 @@
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 <link rel="preload" as="image" href="animals/line-up.webp">
+<script>document.documentElement.className = 'js'</script>
 <link rel="preload" as="fetch" href="animals.json" crossorigin>
 <script src="site.js" defer></script>
 </head>
@@ -31,32 +32,73 @@
 <header>
   <a class="logo" href="#top"><svg viewBox="-20 -20 40 40" width="30" height="30" aria-hidden="true"><use href="#paw"/></svg>Pet Cursor</a>
   <nav aria-label="Page">
-    <a href="#kingdom">Animal Kingdom</a><a href="#moves">Moves</a><a href="#price">Price</a><a href="#download">Get it</a><a href="#questions">Questions</a>
+    <a href="#moves">Moves</a><a href="#kingdom">Animal Kingdom</a><a href="#price">Price</a><a href="#download">Get it</a><a href="#questions">Questions</a>
   </nav>
   <button id="pet-switch" type="button" aria-pressed="true">Pet on this page: on</button>
 </header>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="paw">
   <path d="M0 -1C6 -1 11 5 11 10S6 16 0 14S-11 15 -11 10S-6 -1 0 -1Z"/><ellipse cx="-12.500" cy="-4" rx="4" ry="5.500" transform="rotate(-22 -12.500 -4)"/><ellipse cx="-5" cy="-11" rx="4.200" ry="6"/><ellipse cx="5" cy="-11" rx="4.200" ry="6"/><ellipse cx="12.500" cy="-4" rx="4" ry="5.500" transform="rotate(22 12.500 -4)"/>
-</g></defs></svg>
+</g>
+  <symbol id="arrow" viewBox="0 0 30 42"><path d="M2 2v31l8-7 5.500 13 6.500-2.800-5.500-12.700H28Z" fill="#fff" stroke="#12302e" stroke-width="2.600" stroke-linejoin="round"/></symbol>
+  <symbol id="tree" viewBox="0 0 120 200"><path d="M54 110h12l4 90H50Z" fill="#6b4326"/><path d="M60 4c30 0 52 26 52 60s-22 66-52 66S8 98 8 64 30 4 60 4Z" fill="#2f7d68"/><path d="M60 4c30 0 52 26 52 60s-22 66-52 66c26-22 36-90 0-126Z" fill="#25685a"/></symbol>
+</defs></svg>
 <div id="trail" aria-hidden="true"></div>
 
 <main id="main">
 <section class="hero" id="top">
+  <div class="far" aria-hidden="true"><b class="sunrise"></b><svg class="ridge" viewBox="0 0 1600 260" preserveAspectRatio="none"><path fill="#245a56" d="M0 150C180 40 330 70 520 140S860 60 1060 90s330 90 540 10v160H0Z"/></svg><svg class="ridge" viewBox="0 0 1600 260" preserveAspectRatio="none"><path fill="#17403d" d="M0 190c240-90 420-20 640 0s420-90 960-30v100H0Z"/></svg></div>
   <div class="words">
-    <h1>Give your mouse pointer a pet</h1>
+    <h1><span><i>Give</i></span> <span><i>your</i></span> <span><i>mouse</i></span> <span><i>pointer</i></span> <span><i>a</i></span> <span><i>pet</i></span></h1>
     <p>Pet Cursor is a desktop pet for Windows. A small animal follows your mouse pointer: it swats when you click, rolls when you scroll and naps when you stop.</p>
     <p class="actions"><a class="button" data-download href="https://github.com/nachiiiket/pet-cursor/releases/latest/download/Purrr-sor.exe">Get it for Windows</a> <a class="button plain" href="#kingdom">Choose an animal</a></p>
     <p class="small">The white rat is free. All 28 animals cost $2.79 once, tax included.</p>
   </div>
   <div class="line-up" id="line-up" role="group" aria-label="Pick a pet for this page">
-    <button type="button" data-i="18" aria-label="Fox"><i style="background-position:0.000% 0"></i></button>
-    <button type="button" data-i="27" aria-label="Giraffe"><i style="background-position:16.667% 0"></i></button>
-    <button type="button" data-i="13" aria-label="Black cat"><i style="background-position:33.333% 0"></i></button>
-    <button type="button" data-i="0" aria-label="White rat"><i style="background-position:50.000% 0"></i></button>
-    <button type="button" data-i="26" aria-label="Elephant"><i style="background-position:66.667% 0"></i></button>
-    <button type="button" data-i="24" aria-label="Tiger"><i style="background-position:83.333% 0"></i></button>
-    <button type="button" data-i="16" aria-label="Husky"><i style="background-position:100.000% 0"></i></button>
+    <button type="button" data-i="18" aria-label="Fox"><i style="background-position:0.000% 0"></i><canvas width="246" height="246"></canvas></button>
+    <button type="button" data-i="27" aria-label="Giraffe"><i style="background-position:16.667% 0"></i><canvas width="246" height="246"></canvas></button>
+    <button type="button" data-i="13" aria-label="Black cat"><i style="background-position:33.333% 0"></i><canvas width="246" height="246"></canvas></button>
+    <button type="button" data-i="0" aria-label="White rat"><i style="background-position:50.000% 0"></i><canvas width="246" height="246"></canvas></button>
+    <button type="button" data-i="26" aria-label="Elephant"><i style="background-position:66.667% 0"></i><canvas width="246" height="246"></canvas></button>
+    <button type="button" data-i="24" aria-label="Tiger"><i style="background-position:83.333% 0"></i><canvas width="246" height="246"></canvas></button>
+    <button type="button" data-i="16" aria-label="Husky"><i style="background-position:100.000% 0"></i><canvas width="246" height="246"></canvas></button>
+  </div>
+</section>
+
+<section class="day" id="moves" aria-labelledby="day-head">
+  <div class="view">
+    <div class="sky" aria-hidden="true"><b class="noon"></b><b class="dusk"></b><b class="night"></b><b class="sun"></b><b class="cloud"></b><b class="cloud"></b><b class="cloud"></b></div>
+    <svg class="hills" viewBox="0 0 2400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170C160 60 300 60 460 140s300 60 460-20 300-60 460 30 320 60 480-20 300-50 540 40v130H0Z"/></svg>
+    <svg class="hills near" viewBox="0 0 2400 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210c200-90 380-60 560-10s360 40 560-30 380-40 560 20 400 60 720-20v130H0Z"/></svg>
+    <div class="ground" aria-hidden="true"><b></b></div>
+    <h2 id="day-head">What you do, and what it does</h2>
+    <ol class="scenes">
+    <li class="scene" data-act="walk"><svg class="tree" aria-hidden="true"><use href="#tree"/></svg>
+      <div class="say"><h3>Move the mouse</h3><p>It trots or runs after your pointer and sits down beside it.</p></div>
+      <div class="spot"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg><canvas role="img" aria-label="A fox trotting after a pointer"></canvas></div></li>
+    <li class="scene" data-act="swat"><svg class="tree" aria-hidden="true"><use href="#tree"/></svg>
+      <div class="say"><h3>Click</h3><p>It swats the exact spot, with sparks and a ring where the paw lands.</p></div>
+      <div class="spot"><div class="board" aria-hidden="true"><span id="hits">0</span> clicks</div><div class="press" aria-hidden="true"><b></b></div><canvas role="img" aria-label="A white rat hitting a button"></canvas></div></li>
+    <li class="scene" data-act="roll"><svg class="tree" aria-hidden="true"><use href="#tree"/></svg>
+      <div class="say"><h3>Scroll</h3><p>It tucks in and rolls over the floor, out and back. <span>Try it: you are the one rolling this panda.</span></p></div>
+      <div class="spot"><canvas role="img" aria-label="A panda rolling along the ground"></canvas></div></li>
+    <li class="scene" data-act="hold"><svg class="tree" aria-hidden="true"><use href="#tree"/></svg>
+      <div class="say"><h3>Drag</h3><p>It holds on with both front paws until you let go.</p></div>
+      <div class="spot"><div class="file" aria-hidden="true"><b></b><b></b><b></b></div><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg><canvas role="img" aria-label="A red panda hanging on to a dragged file"></canvas></div></li>
+    <li class="scene" data-act="trick"><svg class="tree" aria-hidden="true"><use href="#tree"/></svg>
+      <div class="say"><h3>Let it settle</h3><p>It shows the one trick its kind is known for.</p></div>
+      <div class="spot"><div class="flower" aria-hidden="true"><b></b><i></i></div><div class="flower" aria-hidden="true"><b></b><i></i></div><div class="flower" aria-hidden="true"><b></b><i></i></div><canvas role="img" aria-label="An elephant giving itself a shower"></canvas></div></li>
+    <li class="scene" data-act="dizzy"><svg class="tree" aria-hidden="true"><use href="#tree"/></svg>
+      <div class="say"><h3>Shake the mouse</h3><p>It spins, falls over and sees stars.</p></div>
+      <div class="spot"><svg class="arrow" aria-hidden="true"><use href="#arrow"/></svg><canvas role="img" aria-label="A husky falling over with stars round its head"></canvas></div></li>
+    <li class="scene" data-act="mew"><svg class="tree" aria-hidden="true"><use href="#tree"/></svg>
+      <div class="say"><h3>Press a volume key</h3><p>It speaks up in its own voice.</p></div>
+      <div class="spot"><div class="loud" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div><canvas role="img" aria-label="A roaring lion"></canvas></div></li>
+    <li class="scene" data-act="sleep"><svg class="tree" aria-hidden="true"><use href="#tree"/></svg>
+      <div class="say"><h3>Stop for a while</h3><p>It curls up and goes to sleep.</p></div>
+      <div class="spot"><b class="moon" aria-hidden="true"></b><canvas role="img" aria-label="A black cat asleep in front of the moon"></canvas></div></li>
+    </ol>
+    <div class="paws" id="paws" role="group" aria-label="Moves"><button type="button"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#paw"/></svg>Move</button><button type="button"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#paw"/></svg>Click</button><button type="button"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#paw"/></svg>Scroll</button><button type="button"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#paw"/></svg>Drag</button><button type="button"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#paw"/></svg>Settle</button><button type="button"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#paw"/></svg>Shake</button><button type="button"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#paw"/></svg>Volume</button><button type="button"><svg viewBox="-20 -20 40 40" aria-hidden="true"><use href="#paw"/></svg>Rest</button></div>
   </div>
 </section>
 
@@ -64,10 +106,10 @@
   <h2>Animal Kingdom</h2>
   <p>13 cats, 4 dogs and 11 other animals, from a hamster to an elephant. Pick one: it walks onto this page and follows your pointer, exactly as it moves in the app.</p>
   <div class="app" role="group" aria-label="Try the app">
-    <div class="stage">
+    <div class="stage" id="scenery">
+      <div class="land" aria-hidden="true"><b class="sun"></b><svg viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 70C60 10 120 20 190 60S320 20 400 50v70H0Z"/></svg><i></i></div>
       <strong id="stage-name">White rat</strong>
       <canvas id="stage" width="184" height="183" role="img" aria-label="Preview of the chosen animal"></canvas>
-      <p>See each move</p>
       <div class="tries" id="tries"></div>
     </div>
     <div class="menu">
@@ -113,22 +155,9 @@
   </div>
 </section>
 
-<section class="moves" id="moves">
-  <h2>What you do, and what it does</h2>
-  <ul id="moves-list">
-    <li class="move"><canvas width="184" height="183" role="img" aria-label="Fox"></canvas><h3>Move the mouse</h3><span>It trots or runs after your pointer and sits down beside it.</span></li>
-    <li class="move"><canvas width="184" height="183" role="img" aria-label="White rat"></canvas><h3>Click</h3><span>It swats the exact spot, with sparks and a ring where the paw lands.</span></li>
-    <li class="move"><canvas width="184" height="183" role="img" aria-label="Panda"></canvas><h3>Scroll</h3><span>It tucks in and rolls over the floor, out and back.</span></li>
-    <li class="move"><canvas width="184" height="183" role="img" aria-label="Red panda"></canvas><h3>Drag</h3><span>It holds on with both front paws until you let go.</span></li>
-    <li class="move"><canvas width="184" height="183" role="img" aria-label="Husky"></canvas><h3>Shake the mouse</h3><span>It spins, falls over and sees stars.</span></li>
-    <li class="move"><canvas width="184" height="183" role="img" aria-label="Black cat"></canvas><h3>Stop for a while</h3><span>It curls up and goes to sleep.</span></li>
-    <li class="move"><canvas width="184" height="183" role="img" aria-label="Lion"></canvas><h3>Press a volume key</h3><span>It speaks up in its own voice.</span></li>
-    <li class="move"><canvas width="184" height="183" role="img" aria-label="Elephant"></canvas><h3>Let it settle</h3><span>It shows the one trick its kind is known for.</span></li>
-  </ul>
-</section>
-
 <section class="price" id="price">
   <h2>One animal is free. One payment unlocks the rest.</h2>
+  <div class="pack" id="pack" aria-hidden="true"><i style="background-position:0% 0%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:16.667% 0%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:33.333% 0%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:50% 0%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:66.667% 0%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:83.333% 0%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:100% 0%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:0% 33.333%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:16.667% 33.333%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:33.333% 33.333%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:50% 33.333%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:66.667% 33.333%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:83.333% 33.333%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:100% 33.333%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:0% 66.667%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:16.667% 66.667%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:33.333% 66.667%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:50% 66.667%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:66.667% 66.667%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:83.333% 66.667%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:100% 66.667%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:0% 100%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:16.667% 100%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:33.333% 100%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:50% 100%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:66.667% 100%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:83.333% 100%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i><i style="background-position:100% 100%"><svg viewBox="0 0 14 16"><path fill-rule="evenodd" d="M3 7V5a4 4 0 0 1 8 0v2h1.500v8h-11V7ZM5 7h4V5a2 2 0 0 0-4 0Z"/></svg></i></div>
   <div class="plans">
     <div>
       <h3>White rat</h3>
@@ -150,6 +179,7 @@
   <div>
     <h2>Bring one home</h2>
     <p id="download-text">The app is called Purrr-sor. It is for Windows 10 and 11, needs no installer, and waits next to the clock when you start your PC.</p>
+    <div class="walkway" id="walkway" aria-hidden="true"><canvas width="184" height="183"></canvas></div>
     <ol class="steps">
       <li><h3>Download it</h3><p>One small file, Purrr-sor.exe. Put it in a folder where it can stay.</p></li>
       <li><h3>Open it</h3><p>The white rat starts to follow your pointer at once. No account needed.</p></li>
