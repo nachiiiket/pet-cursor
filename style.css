@@ -69,6 +69,7 @@ main>section>*{z-index:2}
 .plans .all{background:var(--floor);color:#fff}
 .plans h3{font-size:26px}.sum{font-size:clamp(52px,7vw,84px);margin:12px 0 18px;letter-spacing:-.03em}.sum span{font:600 18px Figtree,sans-serif;letter-spacing:0}
 .plans ul{padding-left:20px;margin:0 0 22px}.plans li{margin-bottom:8px}
+.plans #buy-soon{margin:18px 0 0;color:#ffc48f}
 .plans ol{margin:0;padding:18px 0 0 20px;border-top:2px solid #2a5c59}
 
 .get{background:var(--wall);color:#fff}

@@ -1,7 +1,4 @@
 {
-// Leave empty until the app can be downloaded; then the buttons link to it.
-const DOWNLOAD = '';
-
 const W = 184, H = 183, COLS = 16, FOOT_X = 92, FOOT_Y = 142.4, UNIT = 0.8;   // one picture, and where the animal stands in it
 // Where each act starts on the sheet, how many pictures it has, and seconds for each.
 const ACTS = { walk: [0, 12], sit: [60, 12, .12], swat: [72, 14, 1 / 24], roll: [86, 24, 1.1 / 24], trick: [110, 36], dizzy: [146, 28, 3.4 / 28], sleep: [174, 10, .123], mew: [184, 14, 1.2 / 14], hold: [198, 8, .12] };
@@ -214,11 +211,8 @@ function start(animals) {
   } else requestAnimationFrame(frame);
 }
 
-if (DOWNLOAD) for (const a of document.querySelectorAll('[data-download]')) a.href = DOWNLOAD;
-else {
-  $('download-text').textContent += ' The download opens soon. Until then, every animal is here to play with on this page.';
-  $('download-link').remove();
-}
+// The app reads the same file to find the payment server. Buying is closed while it names none.
+fetch('app.json').then(r => r.json()).then(shop => { $('buy-soon').hidden = !!shop.service; });
 
 fetch('animals.json').then(r => r.json()).then(start);
 }
