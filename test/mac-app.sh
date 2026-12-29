@@ -12,7 +12,7 @@ cat > $A/Info.plist <<'P'
 <plist version="1.0"><dict>
 <key>CFBundleName</key><string>Purrr-sor</string><key>CFBundleDisplayName</key><string>Purrr-sor</string><key>CFBundleIdentifier</key><string>com.purrr-sor.app</string>
 <key>CFBundleExecutable</key><string>Purrr-sor</string><key>CFBundleIconFile</key><string>icon</string><key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.1.0</string><key>CFBundleVersion</key><string>1.1.0</string>
+<key>CFBundleShortVersionString</key><string>1.2.0</string><key>CFBundleVersion</key><string>1.2.0</string>
 <key>LSMinimumSystemVersion</key><string>14.0</string><key>LSUIElement</key><true/><key>NSHighResolutionCapable</key><true/>
 </dict></plist>
 P
