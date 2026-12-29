@@ -23,8 +23,8 @@ mark; xdotool key ctrl+alt+m; did "^on" "and again brings it back"
 xdotool windowclose "$WIN"; sleep 1; "$APP"; sleep 2; WIN=$(xdotool search --onlyvisible --name '^Purrr-sor$' | tail -1); ok $([ -n "$WIN" ]; echo $?) "opening it again shows the window of the first copy"; ok $([ $(pgrep -c Purrr-sor) = 1 ]; echo $?) "one copy only"
 xdotool windowmove "$WIN" 0 60 mousemove 420 640; sleep 1; shot 10-window
 # Every page of the window, the second row of animals and the pet over the window
-for t in 590:a-animals 720:b-moves 860:c-settings; do xdotool mousemove ${t%%:*} 192 click 1; sleep 1; shot 11-${t##*:}; done
-xdotool mousemove 590 192 click 1; sleep 1; xdotool mousemove 620 640 click 1; sleep 3; shot 12-chosen
+for t in 480:a-animals 665:b-moves 850:c-settings; do xdotool mousemove ${t%%:*} 192 click 1; sleep 1; shot 11-${t##*:}; done
+xdotool mousemove 480 192 click 1; sleep 1; xdotool mousemove 620 670 click 1; sleep 3; shot 12-chosen
 xdotool mousemove 90 690; sleep 2; shot 13-hover
 top -b -n 3 -d 3 -p $PID | tail -1 | awk '{print "      processor "$9" %, memory "$6}'
 xdotool windowclose "$WIN"; xdotool mousemove 1000 400; sleep 14; top -b -n 3 -d 3 -p $PID | tail -1 | awk '{print "      window closed, asleep: processor "$9" %, memory "$6}'
