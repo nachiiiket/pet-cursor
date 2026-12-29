@@ -294,6 +294,16 @@ function start(animals, films) {
   });
   let q = 0, vw = 0, vh = 0, k = 1, from = 0, long = 1, daySeen = false, struck = 0;
   if (!calm.matches) { day.classList.add('live'); day.style.height = `calc(${acts.length * 62 + 60}svh)`; }
+  // The day has just grown and pushed the target of a link like #price down; the lettering moves it once more when it arrives.
+  if (location.hash) {
+    const land = () => { $(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' }); return scrollY; };
+    requestAnimationFrame(() => requestAnimationFrame(async () => {   // the browser has made its own correction by then
+      const at = land();
+      if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r));
+      await document.fonts.ready;
+      if (scrollY === at) land();   // not when the reader has moved on
+    }));
+  }
   function measure() {
     vw = view.clientWidth; vh = view.clientHeight; from = day.offsetTop; long = Math.max(1, day.offsetHeight - vh);
     k = calm.matches ? .8 : clamp(Math.min(vh / 620, vw / 420), .62, 1.3);
@@ -476,7 +486,6 @@ function start(animals, films) {
   } else requestAnimationFrame(frame);
 }
 
-// The app reads the same file to find the payment server. Buying is closed while it names none.
 // The big buttons offer the version for this computer. A page cannot see which chip a Mac has, so there they lead to the list.
 {
   const ua = navigator.userAgent, mac = /Macintosh/.test(ua) && navigator.maxTouchPoints < 2, linux = /Linux/.test(ua) && !/Android|CrOS/.test(ua);
@@ -485,7 +494,31 @@ function start(animals, films) {
     a.href = mac ? '#files' : a.href.replace('.exe', '-linux-x64.tar.gz');
   }
 }
-fetch('app.json').then(r => r.json()).then(shop => { $('buy-soon').hidden = !!shop.service; });
+
+// Sign-in and the buy buttons. The app reads the same app.json to find the payment server; buying is closed while it names none.
+shop.open.then(({ service, web }) => {
+  $('buy-soon').hidden = !!service;
+  if (!service || !web) return;
+  const buttons = document.querySelectorAll('[data-buy]'), sign = $('sign'), note = $('shop-note');
+  const show = () => {
+    const who = shop.me();
+    sign.hidden = false; sign.textContent = who ? 'Sign out' : 'Sign in';
+    for (const b of buttons) { b.parentElement.hidden = false; b.removeAttribute('aria-disabled'); b.textContent = who?.premium ? 'Get the app' : 'Buy all animals'; b.href = who?.premium ? '#download' : '#price'; }
+    note.textContent = !who ? '' : who.premium ? `Every animal is yours. Sign in as ${who.email} in the app.` : `Signed in as ${who.email}.`;
+  };
+  const run = job => job.catch(e => { show(); note.textContent = e.message; note.scrollIntoView({ block: 'center' }); });
+  for (const b of buttons) b.onclick = e => {
+    if (shop.me()?.premium) return;   // a plain link to the download by now
+    e.preventDefault();
+    if (b.ariaDisabled) return;
+    for (const x of buttons) { x.ariaDisabled = 'true'; x.textContent = 'One moment'; }
+    run(shop.buy().then(paid => { if (paid) { show(); note.scrollIntoView({ block: 'center' }); } }));
+  };
+  sign.onclick = () => { if (!shop.me()) return run(shop.enter(false)); delete localStorage.pass; show(); };
+  show();
+  if (shop.me()) shop.ask('pass').then(show, show);   // a purchase or a refund since the last visit
+  addEventListener('pageshow', e => { if (e.persisted) show(); });   // Back from the payment page
+});
 
 Promise.all(['animals.json', 'films.json'].map(f => fetch(f).then(r => r.json()))).then(([animals, films]) => start(animals, films));
 }

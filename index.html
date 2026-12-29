@@ -26,6 +26,7 @@
 <script>document.documentElement.className = 'js'</script>
 <link rel="preload" as="fetch" href="animals.json" crossorigin>
 <link rel="preload" as="fetch" href="films.json" crossorigin>
+<script src="shop.js" defer></script>
 <script src="site.js" defer></script>
 </head>
 <body>
@@ -36,6 +37,7 @@
     <a href="#moves">Moves</a><a href="#kingdom">Animal Kingdom</a><a href="#price">Price</a><a href="#download">Get it</a><a href="#questions">Questions</a>
   </nav>
   <button id="pet-switch" type="button" aria-pressed="true">Pet on this page: on</button>
+  <button id="sign" type="button" hidden>Sign in</button>
 </header>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="paw">
@@ -116,7 +118,7 @@
     <div class="menu">
       <div class="offer">
         <div><h3>All 28 animals, $2.79 once</h3><p id="offer-text"></p></div>
-        <a class="button" href="#price">Unlock all animals</a>
+        <a class="button" data-buy href="#price">Buy all animals</a>
       </div>
       <div id="menu">
         <h3>Free</h3><div class="grid">
@@ -170,7 +172,10 @@
       <h3>All 28 animals</h3>
       <p class="sum">$2.79 <span>once, tax included</span></p>
       <ul><li>13 cats, including the black cat, plus dogs, wild animals, a rabbit and a hamster</li><li>Use any of them everywhere, not only in the app window</li><li>No subscription. Sign in with your Google account and they are yours on your next computer too</li></ul>
-      <ol aria-label="How to buy"><li>Open the app and press <b>Unlock all animals</b></li><li>Sign in with Google in your browser</li><li>Pay with Dodo Payments. The locks open by themselves</li></ol>
+      <ol aria-label="How to buy"><li>Sign in with Google</li><li>Pay with Dodo Payments</li><li>Sign in with the same Google account in the app. The locks open at once</li></ol>
+      <p class="actions" hidden><a class="button" data-buy href="#price">Buy all animals</a></p>
+      <p id="shop-note" role="status"></p>
+      <p class="small">For Windows, Mac and Linux computers, not for phones. You can also buy inside the app.</p>
       <p id="buy-soon" hidden>Buying opens soon. Get the app now: the white rat is free, and you can try the other animals in the app window.</p>
     </div>
   </div>
@@ -185,7 +190,7 @@
       <li><h3>Download it</h3><p>Put it in a folder where it can stay. On a Mac, open the zip and move Purrr-sor to Applications.</p></li>
       <li><h3>Open it</h3><p>The white rat starts to follow your pointer at once. No account needed.</p></li>
       <li><h3>Try the others</h3><p>Pick any animal in the app window. Close the window and your pet keeps going. The icon next to the clock, or opening the app again, brings it back.</p></li>
-      <li><h3>Unlock them all</h3><p>Press <b>Unlock all animals</b>, sign in with Google and pay $2.79 once. On another computer, only sign in.</p></li>
+      <li><h3>Unlock them all</h3><p>Buy here or in the app: sign in with Google and pay $2.79 once. Bought here? Sign in with the same account in the app. On another computer, only sign in.</p></li>
     </ol>
     <p class="actions" id="files"><a class="button" id="download-link" href="https://github.com/nachiiiket/pet-cursor/releases/latest/download/Purrr-sor.exe">Windows 10 and 11</a> <a class="button plain" href="https://github.com/nachiiiket/pet-cursor/releases/latest/download/Purrr-sor-mac-arm64.zip">Mac with Apple chip, beta</a> <a class="button plain" href="https://github.com/nachiiiket/pet-cursor/releases/latest/download/Purrr-sor-mac-x64.zip">Mac with Intel chip, beta</a> <a class="button plain" href="https://github.com/nachiiiket/pet-cursor/releases/latest/download/Purrr-sor-linux-x64.tar.gz">Linux, beta</a></p>
     <p class="small">Mac: macOS 14 or newer. The chip is named in the Apple menu under "About This Mac". Linux: 64-bit PC with an X11 desktop.</p>

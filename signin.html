@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Signing in: Pet Cursor</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css"></head>
+<body><main class="page" aria-live="polite">
+<h1 id="head">Signing you in</h1>
+<p id="text">One moment.</p>
+<p class="actions" id="again" hidden><button class="button" type="button">Try again</button></p>
+<p><a href="./#price">Pet Cursor</a></p>
+</main>
+<script src="shop.js"></script>
+<script>
+// Google sends the visitor here. Next stop: the payment page, or back to the website when they only signed in.
+const back = new URLSearchParams(location.search), going = JSON.parse(sessionStorage.going || 'null');
+history.replaceState(null, '', location.pathname);
+delete sessionStorage.going;
+const say = (head, text) => { document.getElementById('head').textContent = head; document.getElementById('text').textContent = text; };
+const stopped = (head, text) => { say(head, text); document.getElementById('again').hidden = false; };
+const next = async () => {
+  if (going?.buy) { say('Opening the payment page', 'You pay with Dodo Payments.'); if (!await shop.buy()) return; }
+  location.replace('./#price');
+};
+document.querySelector('#again button').onclick = () => (going?.buy && shop.me() ? next() : shop.enter(going?.buy)).catch(e => say('That did not work', e.message));
+if (!going || back.get('state') !== going.state) stopped('That sign-in was not finished', 'It may have been opened twice or in another tab. Nothing was paid.');
+else if (!back.get('code')) stopped('Nothing was signed in', 'The sign-in was cancelled. Nothing was paid.');
+else shop.ask('login', { code: back.get('code'), verifier: going.verifier, redirect: location.origin + location.pathname }).then(next).catch(e => stopped('That did not work', e.message));
+</script></body></html>

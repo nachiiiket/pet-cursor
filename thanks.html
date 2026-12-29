@@ -1,15 +1,32 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Back to the app: Pet Cursor</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css"></head>
-<body><main class="page">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Your purchase: Pet Cursor</title><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css"></head>
+<body><main class="page" aria-live="polite">
 <h1 id="head">Go back to Purrr-sor</h1>
 <p id="text">If your payment went through, the locks open by themselves within a minute. If they stay closed, sign out and in again in the app with the same Google account.</p>
+<p class="actions" id="next" hidden><a class="button" href="./#download">Get the app</a></p>
+<p class="actions" id="again" hidden><button class="button" type="button">Try again</button></p>
 <p><a href="./">Pet Cursor</a></p>
 </main>
+<script src="shop.js"></script>
 <script>
-// Dodo Payments adds ?status=... to the address. It only picks the words here; the app asks the server what was paid.
-const status = new URLSearchParams(location.search).get('status');
+// Dodo Payments adds ?status=... to the address. It only picks the words here; the server is asked what was paid.
+const status = new URLSearchParams(location.search).get('status'), $ = id => document.getElementById(id);
 history.replaceState(null, '', location.pathname);   // the address also holds the buyer's email
-const say = (head, text) => { document.getElementById('head').textContent = head; document.getElementById('text').textContent = text; };
-if (/^(failed|cancelled|expired)$/.test(status)) say('The payment did not go through', 'Go back to Purrr-sor and press "Unlock all animals" to try again, with another card if you like.');
+const say = (head, text) => { $('head').textContent = head; $('text').textContent = text; };
+const failed = /^(failed|cancelled|expired)$/.test(status), here = sessionStorage.paying && shop.me();   // bought on the website, or in the app
+$('again').firstChild.onclick = () => shop.buy().then(paid => { if (paid) check(1); }).catch(e => say('That did not work', e.message));
+async function check(tries) {
+  $('again').hidden = true;
+  say('Checking your payment', 'This takes a few seconds.');
+  for (; tries && !shop.me()?.premium; tries--) {
+    await shop.ask('pass').catch(() => {});
+    if (!shop.me()?.premium) await new Promise(r => setTimeout(r, 3000));
+  }
+  const who = shop.me();
+  if (who?.premium) { say('Every animal is yours', `Now open Purrr-sor on your computer and sign in with Google as ${who.email}. The locks open at once.`); $('next').hidden = false; }
+  else say('Your payment is still being checked', 'Do not pay again. Sign in with the same Google account in Purrr-sor a little later: the locks open as soon as Dodo Payments confirms the payment.');
+}
+if (here) { if (failed) { say('The payment did not go through', 'Nothing was unlocked. Try again, with another card if you like.'); $('again').hidden = false; } else check(40); }
+else if (failed) say('The payment did not go through', 'Go back to Purrr-sor and press "Unlock all animals" to try again, with another card if you like.');
 else if (/^(processing|requires_)/.test(status)) say('Your payment is being checked', 'Go back to Purrr-sor. The locks open by themselves once the payment is confirmed. If that takes long, close Purrr-sor and open it again later.');
 </script></body></html>
